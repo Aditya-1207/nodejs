@@ -1,7 +1,7 @@
 const { count } = require("console");
 const {MongoClient, ObjectId} = require("mongodb");
 
-const url = "mongodb+srv://kulkarniaditya12_db_user:yw53obMepHB73ip2@cluster0.uhqpkxm.mongodb.net/";
+const url = "mongodb+srv://kulkarniaditya12_db_user:<pass>@cluster0.uhqpkxm.mongodb.net/";
 const client = new MongoClient(url);
 
 //Define the DB name
@@ -61,7 +61,7 @@ async function main() {
     //Count of documents
     const result = await collection.countDocuments({});
     console.log("The count is ",result);
-       
+
     return "Done."
 }
 
