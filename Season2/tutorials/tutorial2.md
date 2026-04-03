@@ -3,3 +3,5 @@ Write logic to test request handlers for any APIs(/test?):
 - PATCH
 - POST
 - DELETE
+Write the auth middleware for admin
+Write auth middleware for user/getData but not for login
