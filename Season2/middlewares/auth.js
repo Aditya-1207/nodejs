@@ -11,6 +11,8 @@ const userAuth = function(req,res,next){
 const validaateUserCredential = function(req,res,next){
     const userName = req.headers.username;
     const pass = req.headers.pass;
+
+    //console.log("username is "+username+" and pass is "+pass)
     
     if(userName==="Aditya" && pass==="1234") {
         next();

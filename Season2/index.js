@@ -59,16 +59,41 @@ app.get("/getUserData",userAuth,(req,res)=>{
     res.send("All user data is fetched");
 })
 //User login
-app.get("user/login",(req,res)=>{
+app.get("/user/login",(req,res)=>{
     res.send("Welcome to app!. Please login with userid and password")
 })
 //Post API
+//Handle error with a dedicated wildcard app.use("/") at the last
 app.post("/user/login/validateUser",validaateUserCredential,(req,res)=>{
+   // throw new Error();
     res.status(200).send("User logged in successfully!")
 })
+
 //Admin API
+//Try catch error handling
 app.post("/adminDashboard",adminAuth,(req,res)=>{
-    res.status(200).send("Welcome to Admin Dashboard!")
+    try {
+        //Throw error
+        const catchError = req.headers.malware;
+        console.log("Catch error contains ",catchError)
+        if(catchError == null  || catchError==""){            
+            res.status(200).send("Welcome to Admin Dashboard!");
+        } else{
+            throw new Error("Malware found");
+        }
+    } catch (error) {
+        console.log("Inside the catch block")
+        res.status(500).send("Stopping the API call as Malware is found in header")
+    }
+    
+})
+
+//Error block at the last in sequence in case of error
+app.use("/",(error,req,res,next)=>{
+    if(error){
+        console.log("Inside the error block")
+        res.status(500).send("Something went wrong!")
+    }
 })
 
 
